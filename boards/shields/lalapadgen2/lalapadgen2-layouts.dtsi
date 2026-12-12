@@ -61,23 +61,45 @@
             , <&key_physical_attrs  50  50    850 500      0     0     0>
             , <&key_physical_attrs  50  50    900 450      0     0     0>
             , <&key_physical_attrs  50  50    850 450      0     0     0>
-            , <&key_physical_attrs 100 100      0 500      0     0     0>
-            , <&key_physical_attrs 100 100    100 500      0     0     0>
-            , <&key_physical_attrs 100 100    200 500      0     0     0>
-            , <&key_physical_attrs 100 100   1000 500      0     0     0>
-            , <&key_physical_attrs 100 100   1100 500      0     0     0>
-            , <&key_physical_attrs 100 100   1200 500      0     0     0>
-            , <&key_physical_attrs 100 100      0 600      0     0     0>
-            , <&key_physical_attrs 100 100    100 600      0     0     0>
-            , <&key_physical_attrs 100 100    200 600      0     0     0>
-            , <&key_physical_attrs 100 100    300 600      0     0     0>
-            , <&key_physical_attrs 100 100    400 600      0     0     0>
-            , <&key_physical_attrs 100 100    800 600      0     0     0>
-            , <&key_physical_attrs 100 100    900 600      0     0     0>
-            , <&key_physical_attrs 100 100   1000 600      0     0     0>
-            , <&key_physical_attrs 100 100   1100 600      0     0     0>
-            , <&key_physical_attrs 100 100   1200 600      0     0     0>
+            , <&key_physical_attrs 100 100      0 550      0     0     0>
+            , <&key_physical_attrs 100 100    100 550      0     0     0>
+            , <&key_physical_attrs 100 100    200 550      0     0     0>
+            , <&key_physical_attrs 100 100   1000 550      0     0     0>
+            , <&key_physical_attrs 100 100   1100 550      0     0     0>
+            , <&key_physical_attrs 100 100   1200 550      0     0     0>
+            , <&key_physical_attrs 100 100      0 650      0     0     0>
+            , <&key_physical_attrs 100 100    100 650      0     0     0>
+            , <&key_physical_attrs 100 100    200 650      0     0     0>
+            , <&key_physical_attrs 100 100    300 650      0     0     0>
+            , <&key_physical_attrs 100 100    400 650      0     0     0>
+            , <&key_physical_attrs 100 100    800 650      0     0     0>
+            , <&key_physical_attrs 100 100    900 650      0     0     0>
+            , <&key_physical_attrs 100 100   1000 650      0     0     0>
+            , <&key_physical_attrs 100 100   1100 650      0     0     0>
+            , <&key_physical_attrs 100 100   1200 650      0     0     0>
             ;
+    };
+
+    touchpad_left: touchpad_left {
+        compatible = "cormoran,physical-layout-touch-pad";
+        display-name = "Left Trackpad";
+        width = <294>;
+        height = <94>;
+        x = <3>;
+        y = <453>;
+        linked-device-identifiers = "shininet__iqs9151";
+        linked-subsystems = "cormoran_custom_settings";
+    };
+
+    touchpad_right: touchpad_right {
+        compatible = "cormoran,physical-layout-touch-pad";
+        display-name = "Right Trackpad";
+        width = <294>;
+        height = <94>;
+        x = <1003>;
+        y = <453>;
+        linked-device-identifiers = "shininet__iqs9151";
+        linked-subsystems = "cormoran_custom_settings";
     };
 };
 

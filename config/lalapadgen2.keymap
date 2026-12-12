@@ -1,5 +1,4 @@
 #include <input/processors.dtsi>
-#include <dt-bindings/zmk/zip_dynamic_scale.h>
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
@@ -17,16 +16,6 @@
 
 / {
     behaviors {
-        zip_dyn_scale: zip_dyn_scale {
-            compatible = "zmk,behavior-zip-dynamic-scale";
-            #binding-cells = <2>;
-        };
-
-        zip_dyn_scale_set: zip_dyn_scale_set {
-            compatible = "zmk,behavior-zip-dynamic-scale-set";
-            #binding-cells = <2>;
-        };
-
         mt2: mod_tap2 {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
@@ -39,7 +28,6 @@
 
         tap_dance_layer_1and2: tap_dance_layer_1and2 {
             compatible = "zmk,behavior-tap-dance";
-            label = "td_mo12";
             #binding-cells = <0>;
             bindings = <&mo 1>, <&mo 2>;
         };
@@ -104,13 +92,13 @@
         SYSTEM_LAYER {
             display-name = "system_layer";
             bindings = <
-&kp F1   &kp F2   &kp F3   &kp F4   &kp F5                   &out OUT_TOG                   &bt BT_SEL 0                   &bt BT_SEL 1                   &bt BT_SEL 2                   &bt BT_SEL 3
-&kp F6   &kp F7   &kp F8   &kp F9   &kp F10                  &sys_reset                     &bootloader                    &bt BT_CLR                     &bt BT_CLR_ALL                 &trans
-&kp F11  &kp F12  &kp F13  &kp F14  &kp F15                  &zip_dyn_scale ZDS_XY ZDS_INC  &zip_dyn_scale ZDS_XY ZDS_DEC  &zip_dyn_scale ZDS_SC ZDS_INC  &zip_dyn_scale ZDS_SC ZDS_DEC  &zip_dyn_scale ZDS_ALL ZDS_RST
-&trans   &trans   &trans   &trans   &trans   &trans  &trans  &trans                         &trans                         &trans                         &trans                         &trans
-         &trans   &trans   &trans   &trans   &trans  &trans  &trans                         &trans                         &trans                         &trans
-&trans   &trans   &trans                                                                                                   &trans                         &trans                         &trans
-&trans   &trans   &trans   &trans   &trans                   &trans                         &trans                         &trans                         &trans                         &trans
+&kp F1   &kp F2   &kp F3   &kp F4   &kp F5                   &out OUT_TOG    &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2    &bt BT_SEL 3
+&kp F6   &kp F7   &kp F8   &kp F9   &kp F10                  &sys_reset      &bootloader   &bt BT_CLR    &bt BT_CLR_ALL  &trans
+&kp F11  &kp F12  &kp F13  &kp F14  &kp F15                  &studio_unlock  &trans        &trans        &trans          &trans
+&trans   &trans   &trans   &trans   &trans   &trans  &trans  &trans          &trans        &trans        &trans          &trans
+         &trans   &trans   &trans   &trans   &trans  &trans  &trans          &trans        &trans        &trans
+&trans   &trans   &trans                                                                   &trans        &trans          &trans
+&trans   &trans   &trans   &trans   &trans                   &trans          &trans        &trans        &trans          &trans
             >;
         };
     };
