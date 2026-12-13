@@ -209,3 +209,8 @@
         irq-gpios = <&xiao_d 6 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
     };
 };
+
+// Disable default XIAO BLE console CDC ACM UART so only studio-rpc-usb-uart (or zmk-usb-logging) is exposed
+&board_cdc_acm_uart {
+    status = "disabled";
+};
