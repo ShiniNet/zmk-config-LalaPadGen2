@@ -7,4 +7,4 @@ on:
 
 jobs:
   build:
-    uses: cormoran/zmk/.github/workflows/build-user-config.yml@main+dya
+    uses: cormoran/zmk/.github/workflows/build-user-config.yml@e5c9b6915b56801193e359dd9bad4a167ce0d1b8 # main+dya
