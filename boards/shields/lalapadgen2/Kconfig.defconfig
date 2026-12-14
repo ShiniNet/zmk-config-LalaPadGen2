@@ -1,4 +1,4 @@
-if SHIELD_LALAPADGEN2_RIGHT
+if SHIELD_LALAPADGEN2_CENTRAL
 
 config ZMK_KEYBOARD_NAME
     default "LalapadGen2"
@@ -8,13 +8,165 @@ config ZMK_SPLIT_ROLE_CENTRAL
 
 config ZMK_SPLIT_BLE_CENTRAL_PERIPHERALS
     default 1
-    
+
 config BT_MAX_CONN
     default 5
 
+# Central - DYA Studio
+config ZMK_STUDIO
+    default y
+
+# Keep Studio locking enabled so cormoran/zmk enables CONFIG_ZMK_STUDIO_LOCK_BLE_DIRECT_ADVERTISING_ON_UNLOCK=y
+# (required for Web Bluetooth discovery on Windows/macOS while already BLE-connected) with idle auto-relock.
+config ZMK_STUDIO_LOCKING
+    default y
+
+# Note: ZMK core defaults that are defined before Kconfig.defconfig (such as
+# ZMK_STUDIO_RPC_* buffer/stack sizes and ZMK_SPLIT_BLE_CENTRAL_SPLIT_RUN_STACK_SIZE)
+# are overridden in lalapadgen2_*_central.conf.
+
+# DYA Studio Custom RPC Subsystems (Central only)
+config ZMK_CUSTOM_SETTINGS_STUDIO_RPC
+    default y
+
+config ZMK_CUSTOM_SETTINGS_RELAY_NOTIFICATION_QUEUE_SIZE
+    default 16
+
+config ZMK_CUSTOM_SETTINGS_NOTIFICATION_QUEUE_SIZE
+    default 16
+
+config BT_GATT_AUTO_UPDATE_MTU
+    default y
+
+config ZMK_FAST_KEYMAP
+    default y
+
+config ZMK_FAST_KEYMAP_STUDIO_RPC
+    default y
+
+config ZMK_FAST_KEYMAP_DEFAULT_LAYER
+    default y
+
+config ZMK_PHYSICAL_LAYOUTS_FEATURE
+    default y
+
+config ZMK_PHYSICAL_LAYOUTS_FEATURE_STUDIO_RPC
+    default y
+
+config ZMK_SETTINGS_RPC_STUDIO
+    default y
+
+# Runtime Macro, Combo & Tap Dance (DYA Studio)
+choice ZMK_BEHAVIOR_LOCAL_ID_TYPE
+    default ZMK_BEHAVIOR_LOCAL_ID_TYPE_CRC16
+endchoice
+
+config ZMK_RUNTIME_MACRO
+    default y
+
+config ZMK_RUNTIME_MACRO_STUDIO_RPC
+    default y
+
+config ZMK_RUNTIME_MACRO_COUNT
+    default 16
+
+config ZMK_RUNTIME_COMBO
+    default y
+
+config ZMK_RUNTIME_COMBO_STUDIO_RPC
+    default y
+
+config ZMK_RUNTIME_COMBO_MAX_COMBOS
+    default 16
+
+config ZMK_RUNTIME_TAPDANCE
+    default y
+
+config ZMK_RUNTIME_TAPDANCE_STUDIO_RPC
+    default y
+
+# Connection Management: BLE / OS Detection / Default Layer (DYA Studio)
+config ZMK_BLE_MANAGEMENT
+    default y
+
+config ZMK_BLE_MANAGEMENT_STUDIO_RPC
+    default y
+
+config ZMK_OS_DETECTION
+    default y
+
+config ZMK_OS_DETECTION_USB
+    default y
+
+config ZMK_OS_DETECTION_BLE
+    default y
+
+config ZMK_OS_DETECTION_STUDIO_RPC
+    default y
+
+config ZMK_DEFAULT_LAYER
+    default y
+
+config ZMK_DEFAULT_LAYER_MIN_INDEX
+    default 0
+
+config ZMK_DEFAULT_LAYER_MAX_INDEX
+    default 7
+
+config ZMK_DEFAULT_LAYER_STUDIO_RPC
+    default y
+
+config ZMK_DEFAULT_LAYER_OS_DETECTION
+    default y
+
+# Diagnostics & Analytics: Device Info / Kscan Diagnostics / Battery History / Typing Heatmap (DYA Studio)
+config ZMK_DEVICE_INFO
+    default y
+
+config ZMK_DEVICE_INFO_STUDIO_RPC
+    default y
+
+config ZMK_KSCAN_DIAGNOSTICS_STUDIO_RPC
+    default y
+
+config ZMK_BATTERY_HISTORY_STUDIO_RPC
+    default y
+
+config ZMK_FEATURE_TYPING_HEATMAP
+    default y
+
+config ZMK_FEATURE_TYPING_HEATMAP_STUDIO_RPC
+    default y
+
+# Central Battery Proxy
+config ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_PROXY
+    default y
+
+config ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_FETCHING
+    default y
+
 endif
 
-if SHIELD_LALAPADGEN2_LEFT || SHIELD_LALAPADGEN2_RIGHT
+if SHIELD_LALAPADGEN2_PERIPHERAL
+
+# Peripheral - BLE Split Relay Queue & Pacing (for 52 IQS9151 settings)
+# Note: ZMK_SPLIT_BLE_PERIPHERAL_POSITION_QUEUE_SIZE is overridden in lalapadgen2_*_peripheral.conf.
+
+config ZMK_CUSTOM_SETTINGS_LIST_NOTIFICATION_BATCH_SIZE
+    default 2
+
+config ZMK_CUSTOM_SETTINGS_LIST_NOTIFICATION_DELAY_MS
+    default 30
+
+config BT_BUF_ACL_TX_COUNT
+    default 8
+
+config BT_CONN_TX_MAX
+    default 8
+
+endif
+
+if SHIELD_LALAPADGEN2_CENTRAL || SHIELD_LALAPADGEN2_PERIPHERAL
 
 config ZMK_SPLIT
     default y

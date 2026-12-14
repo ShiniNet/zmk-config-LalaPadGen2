@@ -10,12 +10,3 @@
         , <&xiao_d 0 GPIO_ACTIVE_HIGH>
         ;
 };
-
-&trackpad_split_L {
-    status = "okay";
-    device = <&iqs9151>;
-};
-&trackpad_split_R {
-    status = "disabled";
-    device = <&iqs9151>;
-};

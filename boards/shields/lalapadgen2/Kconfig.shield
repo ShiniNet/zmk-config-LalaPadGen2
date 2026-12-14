@@ -1,5 +1,17 @@
-config SHIELD_LALAPADGEN2_LEFT
-    def_bool $(shields_list_contains,lalapadgen2_left)
+config SHIELD_LALAPADGEN2_RIGHT_CENTRAL
+    def_bool $(shields_list_contains,lalapadgen2_right_central)
 
-config SHIELD_LALAPADGEN2_RIGHT
-    def_bool $(shields_list_contains,lalapadgen2_right)
+config SHIELD_LALAPADGEN2_LEFT_PERIPHERAL
+    def_bool $(shields_list_contains,lalapadgen2_left_peripheral)
+
+config SHIELD_LALAPADGEN2_LEFT_CENTRAL
+    def_bool $(shields_list_contains,lalapadgen2_left_central)
+
+config SHIELD_LALAPADGEN2_RIGHT_PERIPHERAL
+    def_bool $(shields_list_contains,lalapadgen2_right_peripheral)
+
+config SHIELD_LALAPADGEN2_CENTRAL
+    def_bool SHIELD_LALAPADGEN2_RIGHT_CENTRAL || SHIELD_LALAPADGEN2_LEFT_CENTRAL
+
+config SHIELD_LALAPADGEN2_PERIPHERAL
+    def_bool SHIELD_LALAPADGEN2_LEFT_PERIPHERAL || SHIELD_LALAPADGEN2_RIGHT_PERIPHERAL

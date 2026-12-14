@@ -14,12 +14,3 @@
         , <&gpio0 19 GPIO_ACTIVE_HIGH>
         ;
 };
-
-&trackpad_listener_R {
-    status = "okay";
-    device = <&iqs9151>;
-};
-
-&trackpad_listener_L {
-    status = "okay";
-};

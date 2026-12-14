@@ -1,0 +1,10 @@
+#include "lalapadgen2_right_hw.dtsi"
+
+&trackpad_listener_R {
+    status = "okay";
+    device = <&iqs9151>;
+};
+
+&trackpad_listener_L {
+    status = "okay";
+};

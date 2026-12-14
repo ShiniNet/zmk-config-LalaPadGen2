@@ -1,9 +1,19 @@
 ---
 include:
+  # Right Central + Left Peripheral (Default)
   - board: xiao_ble//zmk
-    shield: lalapadgen2_right rgbled_adapter
+    shield: lalapadgen2_right_central rgbled_adapter
     snippet: studio-rpc-usb-uart
   - board: xiao_ble//zmk
-    shield: lalapadgen2_left rgbled_adapter
+    shield: lalapadgen2_left_peripheral rgbled_adapter
+
+  # Left Central + Right Peripheral (Optional: uncomment these two entries and
+  # comment out the two entries above if you want the left half as Central)
+  # - board: xiao_ble//zmk
+  #   shield: lalapadgen2_left_central rgbled_adapter
+  #   snippet: studio-rpc-usb-uart
+  # - board: xiao_ble//zmk
+  #   shield: lalapadgen2_right_peripheral rgbled_adapter
+
   - board: xiao_ble//zmk
     shield: settings_reset
