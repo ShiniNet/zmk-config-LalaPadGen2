@@ -83,6 +83,12 @@
             compatible = "zmk,behavior-trackpad-to-pos";
             #binding-cells = <1>;
         };
+
+        tp_slow: tp_slow {
+            compatible = "zmk,behavior-tp-slow";
+            display-name = "Trackpad Slow";
+            #binding-cells = <2>;
+        };
     };
 
     trackpad_key_behaviors_R: trackpad_key_behaviors_R {
@@ -136,33 +142,32 @@
                     >;
     };
 
+    zip_tp_slow_R: zip_tp_slow_R {
+        compatible = "zmk,input-processor-tp-slow";
+        #input-processor-cells = <0>;
+    };
+    zip_tp_slow_L: zip_tp_slow_L {
+        compatible = "zmk,input-processor-tp-slow";
+        #input-processor-cells = <0>;
+    };
+
     trackpad_listener_R: trackpad_listener_R {
         compatible = "zmk,input-listener";
         status = "disabled";
         device = <&trackpad_split_R>;
         input-processors = <&trackpad_key_behaviors_R>,
+                           <&zip_tp_slow_R>,
                            <&zip_xy_scaler 1 5>,
                            <&zip_scroll_scaler 1 12>;
-        lowspeedmode {
-            layers = <1>, <2>;
-            input-processors = <&trackpad_key_behaviors_R>,
-                               <&zip_xy_scaler 1 15>,
-                               <&zip_scroll_scaler 1 40>;
-        };
     };
     trackpad_listener_L: trackpad_listener_L {
         compatible = "zmk,input-listener";
         status = "disabled";
         device = <&trackpad_split_L>;
         input-processors = <&trackpad_key_behaviors_L>,
+                           <&zip_tp_slow_L>,
                            <&zip_xy_scaler 1 5>,
                            <&zip_scroll_scaler 1 12>;
-        lowspeedmode {
-            layers = <1>, <2>;
-            input-processors = <&trackpad_key_behaviors_L>,
-                               <&zip_xy_scaler 1 15>,
-                               <&zip_scroll_scaler 1 40>;
-        };
     };
 
     aliases {
