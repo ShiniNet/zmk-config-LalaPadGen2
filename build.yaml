@@ -6,6 +6,7 @@ include:
     snippet: studio-rpc-usb-uart
   - board: xiao_ble//zmk
     shield: lalapadgen2_left_peripheral rgbled_adapter
+    snippet: web-installer-usb-cdc
 
   # Left Central + Right Peripheral (Optional: uncomment these two entries and
   # comment out the two entries above if you want the left half as Central)
@@ -14,6 +15,7 @@ include:
   #   snippet: studio-rpc-usb-uart
   # - board: xiao_ble//zmk
   #   shield: lalapadgen2_right_peripheral rgbled_adapter
+  #   snippet: web-installer-usb-cdc
 
   - board: xiao_ble//zmk
     shield: settings_reset

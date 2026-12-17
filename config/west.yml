@@ -90,7 +90,7 @@ manifest:
       revision: v1.0.0
     - name: zmk-web-installer
       remote: ShiniNet
-      revision: module-v0.1.0
+      revision: module-v0.2.0
     - name: zmk-rgbled-widget
       remote: caksoylar
       revision: e6b467792a1dabef8cfa5c9fd26bfefc9c16662b # main
