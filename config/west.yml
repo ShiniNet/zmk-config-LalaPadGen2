@@ -81,13 +81,16 @@ manifest:
     - name: zmk-feature-typing-heatmap
       remote: cormoran
       revision: 4be2dd9c8634fc3a525db7d273f78fd720a472a6 # codex/typing-heatmap
-    # LaLaPadGen2 hardware modules
+    # LaLaPadGen2 hardware & web installer modules
     - name: zmk-driver-iqs9151
       remote: ShiniNet
       revision: feat/dya-studio # TODO(v2.0.0): switch to v2.0.0 tag upon release
     - name: zmk-easy-charge-indicator
       remote: ShiniNet
       revision: v1.0.0
+    - name: zmk-web-installer
+      remote: ShiniNet
+      revision: module-v0.1.0
     - name: zmk-rgbled-widget
       remote: caksoylar
       revision: e6b467792a1dabef8cfa5c9fd26bfefc9c16662b # main
