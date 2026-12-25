@@ -111,7 +111,7 @@ config ZMK_DEFAULT_LAYER_MIN_INDEX
     default 0
 
 config ZMK_DEFAULT_LAYER_MAX_INDEX
-    default 7
+    default 11
 
 config ZMK_DEFAULT_LAYER_STUDIO_RPC
     default y
